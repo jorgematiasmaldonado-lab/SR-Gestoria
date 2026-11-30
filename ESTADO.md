@@ -1,0 +1,29 @@
+# ESTADO · SR Gestoría · Caja y Mesa Central
+
+> Archivo que leen Jarvis y Claude Code para saber cómo va el proyecto.
+> Lo actualiza Claude Code al final de cada sesión de trabajo (ver `CLAUDE.md`).
+> Primera versión armada por Claude Code a partir del código y los commits. El porcentaje es una estimación: corregilo si no coincide.
+
+**Autor:** Maldonado Jorge Matias
+**Última actualización:** 30/11/2026
+
+## Descripción
+Sistema para SR Gestoría con dos apps: Caja y Mesa Central. Usa Supabase, gráficos y exportación a Excel y PDF.
+
+## Avance
+**65 %** · **Fase 1 — Versión 1.2.**
+
+## Último trabajo hecho
+- Actualización a la versión 1.2.
+- Cambio de contraseña para los usuarios.
+- Enlace a la Caja.
+
+## Pendientes
+- [ ] Agregar un README.
+- [ ] Probar con el cliente.
+
+## Problemas conocidos
+- Sin problemas conocidos.
+
+## Próximos pasos
+- Recibir la devolución del cliente.
