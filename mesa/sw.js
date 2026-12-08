@@ -1,5 +1,5 @@
 /* SR Gestoría · SR Mesa Central · funcionamiento sin señal */
-const CACHE = 'sr-mesa-v8';
+const CACHE = 'sr-mesa-v9';
 const PROPIOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const CDN = [
   "https://cdn.tailwindcss.com/3.4.16",
@@ -11,7 +11,14 @@ const CDN = [
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(async (c) => {
     await c.addAll(PROPIOS);
-    await Promise.all(CDN.map((u) => fetch(u, { mode: 'no-cors' }).then((r) => c.put(u, r)).catch(() => {})));
+    // Tailwind no permite CORS: se guarda opaca. Las demás llevan integrity (SRI) y
+    // necesitan una copia CORS: una respuesta opaca haría fallar la verificación.
+    await Promise.all(CDN.map((u) => {
+      const opaca = u.includes('cdn.tailwindcss.com');
+      return fetch(u, { mode: opaca ? 'no-cors' : 'cors' })
+        .then((r) => { if (opaca || r.ok) return c.put(u, r); })
+        .catch(() => {});
+    }));
   }).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
@@ -33,7 +40,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((r) => {   // librerías e íconos: primero la copia guardada
-    if (r.ok || r.type === 'opaque') caches.open(CACHE).then((c) => c.put(req, r.clone()));
+    if (r.ok || (r.type === 'opaque' && url.hostname === 'cdn.tailwindcss.com')) caches.open(CACHE).then((c) => c.put(req, r.clone()));
     return r;
   })));
 });

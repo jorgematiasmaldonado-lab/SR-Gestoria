@@ -5,7 +5,7 @@
 > Primera versión armada por Claude Code a partir del código y los commits. El porcentaje es una estimación: corregilo si no coincide.
 
 **Autor:** Maldonado Jorge Matias
-**Última actualización:** 30/11/2026
+**Última actualización:** 08/12/2026
 
 ## Descripción
 Sistema para SR Gestoría con dos apps: Caja y Mesa Central. Usa Supabase, gráficos y exportación a Excel y PDF.
@@ -14,11 +14,14 @@ Sistema para SR Gestoría con dos apps: Caja y Mesa Central. Usa Supabase, gráf
 **65 %** · **Fase 1 — Versión 1.2.**
 
 ## Último trabajo hecho
-- Actualización a la versión 1.2.
-- Cambio de contraseña para los usuarios.
-- Enlace a la Caja.
+- Las librerías externas de la Caja y la Mesa ahora tienen huella de verificación.
+- Si alguien altera una librería en internet, el navegador no la ejecuta.
+- Se ajustó el funcionamiento sin señal para que guarde copias verificables.
+- Se probó con internet, al recargar y sin señal: todo carga bien.
 
 ## Pendientes
+- [x] Corregir los 4 avisos de código de GitHub por librerías sin verificar.
+- [ ] Aprobar en Guardián la nueva versión publicada.
 - [ ] Agregar un README.
 - [ ] Probar con el cliente.
 

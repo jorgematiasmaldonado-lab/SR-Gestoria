@@ -5,6 +5,7 @@ Autor del proyecto: **Maldonado Jorge Matias** · JMM Gestiones & Tecnología.
 ## Reglas del proyecto
 - Todo en **español**: código, comentarios, interfaz, mensajes de commit y documentación.
 - Nunca subir al repositorio datos personales (padrones, DNI, teléfonos, listas de personal o de clientes), contraseñas ni claves secretas.
+- Librerías externas: versión exacta, con `integrity` (SRI) y `crossorigin="anonymous"`. Si se agrega una, sumarla también a `CDN` en el `sw.js` de esa app y subir la versión de `CACHE`.
 - Agregá acá las reglas propias de este proyecto.
 
 ## Al terminar cada sesión de trabajo
